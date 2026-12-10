@@ -1,39 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Default favicon for browsers that don't support media queries -->
-    <link rel="icon" href="/images/favicon-light.ico" type="image/png" />
-
-    <!-- Favicon for light mode -->
-    <link
-      rel="icon"
-      href="/images/favicon-light.ico"
-      type="image/png"
-      media="(prefers-color-scheme: light)"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/backgrounds/elegant_hand_painted_alcohol_ink_background_with_gold_glitter_0609-min_Edited.webp"
-      type="image/webp"
-    />
-    <!-- Favicon for dark mode -->
-    <link
-      rel="icon"
-      href="/images/favicon-dark.ico"
-      type="image/png"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>שיש יונה | שיש למטבח ולחיפוי – מומלץ ואיכותי</title>
-    <meta
-      name="description"
-      content="מחפשים שיש למטבח או לחיפוי? שיש יונה מציעים שיש איכותי, התקנה מקצועית ושירות אישי בכל הארץ. הכנסו לצפייה בעבודות והמלצות."
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!doctype html>
+<html lang="he" dir="rtl" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיש יונה: משטחי שיש למטבח ולאמבטיה בחולון</title>
+<meta name="description" content="משטחי שיש, גרניט, גרניט פורצלן ואבן קיסר בהתאמה אישית, עם עיבוד CNC והתקנה בבית. יותר מ-30 שנה בחולון.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שיש יונה: משטחי שיש למטבח ולאמבטיה בחולון">
+<meta property="og:description" content="משטחים, כיורים וריהוט מאבן בהתאמה אישית, יותר מ-30 שנה בחולון.">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/web/favicon.png" type="image/png">
+<meta name="theme-color" content="#efe9e0">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- dealt pairing: figtree (no Hebrew glyphs); the same jobs set in Hebrew faces: Frank Ruhl Libre for display, Heebo for text -->
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit/system.css">
+<link rel="stylesheet" href="/kit/ui/cards.css">
+<link rel="stylesheet" href="/kit/motion/motion.css">
+<link rel="stylesheet" href="/kit/layout/layout.css">
+<link rel="stylesheet" href="/kit/icons/icon.css">
+<link rel="stylesheet" href="/kit/moments/word-highlight/moment.css">
+<link rel="stylesheet" href="/kit/moments/pinned-chapters/moment.css">
+<style>
+:root {
+  --p-bg: #efe9e0; --p-surface: #e2d9cb; --p-ink: #22261f; --p-muted: #5a5c53;
+  --p-accent: #2e5b44; --p-accent-ink: #ffffff; --p-action: #2e5b44; --p-action-ink: #ffffff;
+  --p-inv-bg: #22261f; --p-inv-surface: #2e322a; --p-inv-ink: #efe9e0; --p-inv-muted: #a19e96;
+  --p-inv-accent: #efe9e0; --p-inv-accent-ink: #22261f; --p-inv-action: #efe9e0; --p-inv-action-ink: #22261f;
+  --font-display: "Frank Ruhl Libre", "Heebo", serif;
+  --font-text: "Heebo", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/kit/moments/moments.js">
+<link rel="modulepreload" href="/kit/moments/lib.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons tonal,
+           mark: the client's own logo (dealt stack, replaced), palette clay-pine, pairing figtree set in Hebrew faces
+     moments: word-highlight (#about), pinned-chapters (#process) -->
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>
