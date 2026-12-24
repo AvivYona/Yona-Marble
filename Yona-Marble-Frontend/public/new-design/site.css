@@ -1,0 +1,240 @@
+/* Page CSS for the kit (public/kit): only what the kit lacks for a Hebrew, right-to-left page. */
+#root { display: contents; }
+
+/* the accessibility widget's closed menu waits just off the screen; keep it from widening narrow phones */
+html { overflow-x: clip; }
+._access-menu { max-width: calc(100vw - 16px); }
+/* the accessibility button in the site's own green */
+:root { --_access-icon-bg: var(--accent, #2e5b44); --_access-icon-border-radius: 50%; }
+/* its reading guide (a bar that follows the pointer): the site's green, not the library's lime on black */
+:root { --_access-menu-read-guide-bg: rgb(46 91 68 / 0.12); --_access-menu-read-guide-border: 2px solid rgb(46 91 68 / 0.55); --_access-menu-read-guide-height: 34px; }
+
+/* arrows point the way the page reads */
+html[dir="rtl"] svg.m-arrow { transform: scaleX(-1); }
+[dir="rtl"] .link::after { content: "\2190"; }
+
+
+/* the booking form: one column, so the panel stands as tall as the contact rows beside it */
+.form-panel.form { grid-template-columns: minmax(0, 1fr); }
+
+/* the client's own mark beside the name */
+.nav__logo { gap: var(--s-3); font-family: var(--font-display); }
+.logo-mark { width: 46px; height: auto; display: block; }
+/* the narrowest phones: the mark alone, so the bar keeps its button and menu inside the screen */
+@media (max-width: 379px) {
+  .nav .nav__logo { font-size: 0; gap: 0; }
+  .nav .logo-mark { width: 36px; }
+}
+
+/* Hebrew reads better with a little more leading than the Latin pairing the tokens were set for */
+h1, h2, h3, .mo-wh__text { line-height: 1.15; }
+body { line-height: 1.6; }
+
+/* the booking form on the alternate ground, never over a photograph */
+.form-panel { background: var(--g-alt, var(--p-surface)); padding: var(--s-8); border-radius: var(--r-lg); display: grid; gap: var(--s-5); }
+.contact-rows li { display: grid; gap: var(--s-2); }
+.contact-rows a[dir="ltr"] { unicode-bidi: isolate; }
+
+/* the works menu: a raised panel over a dimmed page, so the pictures under it never read as part of it */
+@media (min-width: 1024px) {
+  .nav__menu { box-shadow: 0 24px 40px -24px rgb(20 22 18 / 0.35); }
+  .nav__menu::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: rgb(20 22 18 / 0.45); pointer-events: none; }
+}
+
+/* Google reviews: the rating, then cards of named quotes, each with the reviewer's face.
+   Desktop: three columns, more on request. Phone: one swipeable row, every review in it. */
+.reviews-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-8); }
+.reviews-head h2 { max-width: 16ch; }
+.rating { display: flex; align-items: center; gap: var(--s-4); }
+.rating p { margin: 0; }
+.rating__num { font-family: var(--font-display); font-size: 64px; line-height: 1; }
+.stars { color: #b8862f; letter-spacing: 2px; font-size: 16px; line-height: 1; }
+.stars--lg { font-size: 22px; }
+.review-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: stretch; }
+@media (min-width: 640px) { .review-card.is-extra { display: none; } }
+.review-card { display: flex; flex-direction: column; gap: var(--s-4); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
+.review-card__text { margin: 0; font-size: 17px; line-height: 1.65; }
+.review-card__text.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.review-card__more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--t-small); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.person { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); margin-top: auto; }
+.person p { margin: 0; }
+.person__name { font-weight: 600; }
+.review__face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+.review__face--letter { display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 600; font-size: 18px; }
+.reviews-actions { margin-top: var(--s-8); align-items: center; gap: var(--s-6); }
+@media (max-width: 1023px) {
+  .review-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .reviews-head { margin-bottom: var(--s-6); }
+  .rating__num { font-size: 48px; }
+  /* one row the thumb swipes, the next card peeking in so the row reads as more */
+  .review-cards {
+    display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); scrollbar-width: none;
+  }
+  .review-cards::-webkit-scrollbar { display: none; }
+  .review-cards > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .review-card { padding: var(--s-5); }
+  .reviews-more { display: none; }
+  .reviews-actions { margin-top: var(--s-6); }
+}
+
+/* photo rows keep their columns below 1024, so a row of pictures stays one row and its section one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* kitchen: the first picture across the column, the other two side by side under it */
+  .photo-row > * { grid-column: auto / span 6; --ratio: 75% !important; }
+  .photo-row > :first-child { grid-column: 1 / -1; --ratio: 56% !important; }
+  .photo-pair > * { grid-column: auto / span 6; --ratio: 125% !important; }
+  .photo-four > * { grid-column: auto / span 6; }
+  #decor .frame--portrait { --ratio: 100%; }
+}
+@media (max-width: 639px) {
+  /* photo rows stay short on a phone: kitchen one wide picture over two halves, bath a pair */
+  .photo-row { row-gap: var(--s-3); column-gap: var(--s-3); }
+  .photo-row > * { grid-column: auto / span 6; --ratio: 100% !important; }
+  .photo-row > :first-child { grid-column: 1 / -1; --ratio: 72% !important; }
+  .photo-pair { column-gap: var(--s-3); }
+  .photo-pair > * { grid-column: auto / span 6; --ratio: 135% !important; }
+  .photo-four { gap: var(--s-3); }
+  .form-panel { padding: var(--s-6); }
+  .photo-four > * { grid-column: auto / span 6; }
+  #services .frame--fill { height: auto; --ratio: 60%; }
+}
+.field textarea { height: 112px; padding-top: var(--s-3); resize: vertical; }
+
+/* a menu link was chosen: the panel stays shut until the pointer leaves the word */
+@media (min-width: 1024px) {
+  .nav__item.is-shut > .nav__menu { opacity: 0; visibility: hidden; transition: none; }
+}
+
+/* Phone and tablet: no menu button. After Apple's floating tab bar: a glass bar inset from the screen's
+   edges, the WhatsApp button beside it at its trailing end, the accessibility button above it. */
+.dock { display: contents; }
+.tabbar { display: none; }
+.wa-fab {
+  position: fixed; z-index: 61; left: 20px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366; color: #fff;
+  box-shadow: 0 10px 24px -8px rgb(20 22 18 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transition: transform 160ms var(--ease, ease);
+}
+.wa-fab svg { width: 30px; height: 30px; }
+.wa-fab:hover { transform: scale(1.06); }
+.wa-fab:active { transform: scale(0.94); }
+.wa-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 1023px) {
+  :root {
+    --dock-h: 64px; --dock-gap: 12px;
+    --tabbar: calc(var(--dock-h) + var(--dock-gap) + env(safe-area-inset-bottom));
+    --_access-icon-bottom: calc(var(--tabbar) + 12px); --_access-icon-right: var(--dock-gap);
+    --_access-icon-width: 44px; --_access-icon-height: 44px; --_access-icon-font: 32px / 44px "Material Icons";
+  }
+  .nav .nav__bar { justify-content: center; }
+  .nav .nav__links, .nav .nav__actions, .nav .nav__toggle { display: none !important; }
+  body { padding-bottom: calc(var(--tabbar) + 8px); }
+  /* the bar and the WhatsApp button are one group, centred on the screen at every width */
+  .dock {
+    position: fixed; z-index: 60; left: var(--dock-gap); right: var(--dock-gap); bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom));
+    display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none;
+  }
+  .dock > * { pointer-events: auto; }
+  .tabbar {
+    position: relative; flex: 1 1 auto; min-width: 0; max-width: 420px; height: var(--dock-h);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 4px;
+    border-radius: 999px;
+    /* glass: blur and lift what is under it, a light rim on top, a soft shadow below */
+    background: rgb(247 243 236 / 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow: 0 12px 32px -12px rgb(20 22 18 / 0.35), 0 1px 2px rgb(20 22 18 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  }
+  .dtab {
+    display: grid; justify-items: center; align-content: center; gap: 2px; height: 100%; border-radius: 999px;
+    color: #4a4f46; font-size: 11px; font-weight: 600; line-height: 1.1; letter-spacing: 0; text-decoration: none;
+    -webkit-tap-highlight-color: transparent; transition: background-color 200ms var(--ease, ease), color 200ms var(--ease, ease);
+  }
+  .dtab__icon { width: 24px; height: 24px; }
+  .dtab { position: relative; z-index: 1; }
+  .dtab[aria-current] { color: var(--accent); }
+  /* the selection: one capsule that slides from tab to tab with a slight spring */
+  .tabbar__pill {
+    position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 999px;
+    background: rgb(46 91 68 / 0.13); box-shadow: inset 0 0 0 1px rgb(46 91 68 / 0.08);
+    opacity: 0; transition: transform 420ms cubic-bezier(.34, 1.36, .64, 1), width 420ms cubic-bezier(.34, 1.36, .64, 1), opacity 200ms ease;
+  }
+  .tabbar__pill.is-on { opacity: 1; }
+  /* the tapped icon gives a small bounce */
+  .dtab.is-tapped .dtab__icon { animation: tab-bounce 420ms cubic-bezier(.34, 1.56, .64, 1); }
+  .dtab:active { transform: scale(0.96); }
+  .dtab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .wa-fab { position: relative; left: auto; bottom: auto; flex: none; width: var(--dock-h); height: var(--dock-h); }
+}
+@media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--p-bg, #efe9e0); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .tabbar { border-color: var(--ink); } .dtab { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .dtab:active, .wa-fab:hover, .wa-fab:active { transform: none; } .dtab { transition: none; } }
+
+/* Phone and tablet: a section is as tall as what it holds. The kit's one-screen-per-section rhythm
+   left empty screens between short sections on a phone, which read as the page being stuck. */
+@media (max-width: 1023px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; }
+  main > :is(section, .section) > .wrap > .fill, .grid.fill > .frame--fill { flex: none; }
+}
+
+
+/* the reviews grow with the cards shown ("show more" adds a row), so their section is never a fixed screen */
+main > section#reviews { height: auto !important; min-height: 0 !important; }
+/* the contact links are full tap targets */
+.contact-rows p a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+@keyframes tab-bounce { 0% { transform: scale(1); } 35% { transform: scale(0.82) translateY(1px); } 70% { transform: scale(1.12) translateY(-2px); } 100% { transform: none; } }
+
+/* a section's heading settles in when a link has carried the page to it */
+h2.is-arriving, h1.is-arriving { animation: heading-arrive 650ms cubic-bezier(.22, 1, .36, 1); }
+@keyframes heading-arrive { from { opacity: 0.25; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* WhatsApp: pops in once the page has settled, then rings once to say it is there */
+.wa-fab { animation: wa-in 520ms cubic-bezier(.34, 1.56, .64, 1) 900ms backwards; }
+.wa-fab::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; pointer-events: none;
+  animation: wa-ring 1400ms ease-out 1500ms 2 both;
+}
+@keyframes wa-in { from { opacity: 0; transform: scale(0.4) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes wa-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+
+/* buttons and the read-on link answer a press */
+.review-card__more, .contact-rows a, .rows li[data-peek-to] { transition: transform 120ms var(--ease, ease); }
+.review-card__more:active { transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tabbar__pill { transition: opacity 200ms ease; }
+  .dtab.is-tapped .dtab__icon, h2.is-arriving, h1.is-arriving, .wa-fab, .wa-fab::after { animation: none; }
+}
+
+/* Phone: the hero picture keeps a landscape 4:3 instead of stretching to fill what is left of the screen */
+@media (max-width: 639px) {
+  main > .hero.hero--split { height: auto; min-height: 0; }
+  .hero--split .hero__media { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* Every section is as tall as what it holds, at every width (the hero keeps its first screen on a
+   desktop). The one-screen rhythm left a screen of air under a short section. */
+main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; height: auto !important; }
+@media (min-width: 1024px) {
+  main > :is(section, .section):not(.hero, .section--hero) { padding-block: 112px; }
+  main > :is(section, .section).statement { padding-block: 128px; }
+  footer.closing { padding-block: 72px 40px; }
+  #services .grid.fill { flex: none; }
+  #services .frame--fill { min-height: 460px; }
+}
+
+/* the process: three steps in a row, each with its picture and number */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter, 24px); }
+.step { display: grid; align-content: start; gap: var(--s-3); }
+.step__photo { --ratio: 75%; margin-bottom: var(--s-3); }
+.step__num {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 600; font-size: 15px;
+}
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+@media (max-width: 1023px) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); } .step__photo { --ratio: 60%; } }
