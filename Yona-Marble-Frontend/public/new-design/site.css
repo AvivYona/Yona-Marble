@@ -245,14 +245,14 @@ main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-h
    it shows (the bar's links and button stay) */
 @media (min-width: 1024px) {
   .hero__logo { display: block; width: clamp(200px, 17vw, 270px); max-height: 26svh; height: auto; object-fit: contain; object-position: right; margin: 0 0 var(--s-7); }
-  .nav .nav__logo { transition: opacity 250ms var(--ease, ease), visibility 0s linear 250ms; }
-  html.logo-in-view .nav .nav__logo { opacity: 0; visibility: hidden; }
-  html:not(.logo-in-view) .nav .nav__logo { transition-delay: 0s; }
 }
+/* every width: the bar's small logo fades out while the big one shows; the bar itself stays */
+.nav .nav__logo { transition: opacity 250ms var(--ease, ease), visibility 0s linear 250ms; }
+html.logo-in-view .nav .nav__logo { opacity: 0; visibility: hidden; }
+html:not(.logo-in-view) .nav .nav__logo { transition-delay: 0s; }
 @media (max-width: 1023px) {
   .hero__logo { display: block; width: min(68vw, 300px); height: auto; margin: 0 auto var(--s-7); }
-  .nav { transition: transform 300ms var(--ease, ease), box-shadow 300ms ease; }
-  html.logo-in-view .nav { transform: translateY(-100%); }
+
 }
 @media (max-width: 639px) { .hero__logo { margin-bottom: var(--s-6); } }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
@@ -265,4 +265,22 @@ main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-h
 @media (min-width: 1024px) and (max-height: 820px) {
   .hero__logo { max-height: 17svh; margin-bottom: var(--s-5); }
   .hero--split h1 { font-size: clamp(40px, 4.3vw, 58px); }
+}
+
+/* Facebook and Instagram in the bar: one-colour marks in the ink, the brand colour on hover */
+.social { display: flex; align-items: center; gap: 2px; }
+.social__link { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); transition: background-color 150ms ease, color 150ms ease; }
+.social__link:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.social__link:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+.social__icon { width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.social__icon--fb { --m: url("/new-design/images/web/facebook.svg"); }
+.social__icon--ig { --m: url("/new-design/images/web/instagram.svg"); }
+.social__link:hover .social__icon--fb { color: #0866ff; }
+.social__link:hover .social__icon--ig { color: #e1306c; }
+.nav__actions { display: flex; align-items: center; gap: var(--s-3); }
+.social--phone { display: none; }
+@media (max-width: 1023px) {
+  .nav .nav__bar { position: relative; }
+  .social--phone { display: flex; position: absolute; top: 50%; transform: translateY(-50%); inset-inline-end: 0; }
+  .social--phone .social__link { width: 44px; height: 44px; }
 }
