@@ -3,11 +3,38 @@ import { GOOGLE_REVIEWS_URL, loadReviews, savedReviews, type Review, type Review
 import { MAIN_ACTION, services } from "../content";
 import { Arrow } from "./Arrow";
 
-export const Hero = () => (
+export const Hero = () => {
+  const logo = useRef<HTMLImageElement>(null);
+
+  // phone and tablet: while the big logo is on screen the small bar above it steps aside
+  useEffect(() => {
+    const el = logo.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([e]) => root.classList.toggle("logo-in-view", e.isIntersecting), {
+      rootMargin: "-30px 0px 0px 0px",
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      root.classList.remove("logo-in-view");
+    };
+  }, []);
+
+  return (
   <section className="hero hero--split" data-enter aria-labelledby="hero-h">
     <div className="wrap">
       <div className="hero-text grid hero__grid">
         <div className="hero__text span-5">
+          <img
+            ref={logo}
+            className="hero__logo"
+            src="/images/web/logo-hero.webp"
+            alt="שיש יונה, Yona Marble"
+            width="600"
+            height="518"
+            {...{ fetchpriority: "high" }}
+          />
           <h1 id="hero-h">משטחי שיש למטבח ולאמבטיה בחולון</h1>
           <p className="hero__lead">
             בוחרים איתכם את האבן, מעבדים אותה במכונת CNC ומתקינים אצלכם בבית. שיש טבעי, גרניט, גרניט
@@ -31,7 +58,8 @@ export const Hero = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export const Services = () => (
   <section className="section" id="services" aria-labelledby="services-h">
