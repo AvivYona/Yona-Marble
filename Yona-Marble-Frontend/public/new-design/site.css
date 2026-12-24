@@ -241,7 +241,14 @@ main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-h
 
 /* Phone and tablet: the full logo, large and centred, opens the page as on the old site; the bar above
    slides away while it shows and returns once it has scrolled past */
-.hero__logo { display: none; }
+/* desktop: the logo heads the words column, on its reading edge; the bar's small logo fades out while
+   it shows (the bar's links and button stay) */
+@media (min-width: 1024px) {
+  .hero__logo { display: block; width: clamp(200px, 17vw, 270px); max-height: 26svh; height: auto; object-fit: contain; object-position: right; margin: 0 0 var(--s-7); }
+  .nav .nav__logo { transition: opacity 250ms var(--ease, ease), visibility 0s linear 250ms; }
+  html.logo-in-view .nav .nav__logo { opacity: 0; visibility: hidden; }
+  html:not(.logo-in-view) .nav .nav__logo { transition-delay: 0s; }
+}
 @media (max-width: 1023px) {
   .hero__logo { display: block; width: min(68vw, 300px); height: auto; margin: 0 auto var(--s-7); }
   .nav { transition: transform 300ms var(--ease, ease), box-shadow 300ms ease; }
@@ -253,4 +260,9 @@ main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-h
 @media (max-width: 639px) and (max-height: 760px) {
   .hero__logo { width: auto; max-width: 60vw; max-height: 24svh; margin-bottom: var(--s-5); }
   .hero--split h1 { font-size: clamp(28px, 8vw, 34px); }
+}
+/* desktop with a short screen: a smaller logo and heading, so the buttons stay on the first screen */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero__logo { max-height: 17svh; margin-bottom: var(--s-5); }
+  .hero--split h1 { font-size: clamp(40px, 4.3vw, 58px); }
 }
