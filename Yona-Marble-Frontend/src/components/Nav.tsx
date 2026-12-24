@@ -1,4 +1,16 @@
-import { MAIN_ACTION } from "../content";
+import { contact, MAIN_ACTION } from "../content";
+
+// Facebook and Instagram, always in the bar: beside the main button on a desktop, at the bar's end on a phone
+const Social = ({ className }: { className: string }) => (
+  <div className={`social ${className}`}>
+    <a className="social__link" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה בפייסבוק">
+      <span className="social__icon social__icon--fb" aria-hidden="true" />
+    </a>
+    <a className="social__link" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה באינסטגרם">
+      <span className="social__icon social__icon--ig" aria-hidden="true" />
+    </a>
+  </div>
+);
 
 const Logo = () => (
   <a className="nav__logo" href="#top">
@@ -43,8 +55,10 @@ export const Nav = () => (
         <div className="nav__item"><a className="nav__link" href="#reviews">ביקורות</a></div>
       </nav>
       <div className="nav__actions">
+        <Social className="social--desk" />
         <a className="btn btn--primary" href="#booking">{MAIN_ACTION}</a>
       </div>
+      <Social className="social--phone" />
     </div>
   </header>
 );
