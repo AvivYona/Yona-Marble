@@ -1,15 +1,32 @@
 import { contact, MAIN_ACTION } from "../content";
 
-// Facebook and Instagram, always in the bar: beside the main button on a desktop, at the bar's end on a phone
-const Social = ({ className }: { className: string }) => (
-  <div className={`social ${className}`}>
-    <a className="social__link" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה בפייסבוק">
-      <span className="social__icon social__icon--fb" aria-hidden="true" />
-    </a>
-    <a className="social__link" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה באינסטגרם">
-      <span className="social__icon social__icon--ig" aria-hidden="true" />
-    </a>
+// The ways to reach the shop, always in the bar. Phone and tablet: call and Waze at the bar's start,
+// Facebook and Instagram at its end. Desktop: the number and the two networks beside the main button.
+const Icon = ({ name }: { name: string }) => <span className={`social__icon social__icon--${name}`} aria-hidden="true" />;
+
+const Networks = () => (
+  <>
+    <a className="social__link" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה בפייסבוק"><Icon name="fb" /></a>
+    <a className="social__link" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="שיש יונה באינסטגרם"><Icon name="ig" /></a>
+  </>
+);
+
+const DeskContact = () => (
+  <div className="social social--desk">
+    <a className="nav__phone" href={contact.tel}><Icon name="phone" /><span dir="ltr">{contact.phone}</span></a>
+    <Networks />
   </div>
+);
+
+const PhoneReach = () => (
+  <div className="social social--phone social--start">
+    <a className="social__link" href={contact.tel} aria-label={`התקשרו אלינו: ${contact.phone}`}><Icon name="phone" /></a>
+    <a className="social__link" href={contact.waze} target="_blank" rel="noopener noreferrer" aria-label="נווטו אלינו ב-Waze"><Icon name="waze" /></a>
+  </div>
+);
+
+const PhoneNetworks = () => (
+  <div className="social social--phone social--end"><Networks /></div>
 );
 
 const Logo = () => (
@@ -55,10 +72,11 @@ export const Nav = () => (
         <div className="nav__item"><a className="nav__link" href="#reviews">ביקורות</a></div>
       </nav>
       <div className="nav__actions">
-        <Social className="social--desk" />
+        <DeskContact />
         <a className="btn btn--primary" href="#booking">{MAIN_ACTION}</a>
       </div>
-      <Social className="social--phone" />
+      <PhoneReach />
+      <PhoneNetworks />
     </div>
   </header>
 );

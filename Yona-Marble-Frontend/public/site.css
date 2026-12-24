@@ -275,12 +275,25 @@ html:not(.logo-in-view) .nav .nav__logo { transition-delay: 0s; }
 .social__icon { width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .social__icon--fb { --m: url("/images/web/facebook.svg"); }
 .social__icon--ig { --m: url("/images/web/instagram.svg"); }
+.social__icon--phone { --m: url("/images/web/phone.svg"); }
+.social__icon--waze { --m: url("/images/web/waze.svg"); }
+.social__link:hover .social__icon--waze { color: #05c8f7; }
+.social__link:hover .social__icon--phone { color: var(--accent); }
+/* desktop: the number as words with its icon, a quiet text link */
+.nav__phone { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding-inline: var(--s-2); margin-inline-end: var(--s-2); color: var(--ink); font-weight: 500; text-decoration: none; border-radius: var(--r-btn, 8px); }
+.nav__phone .social__icon { width: 18px; height: 18px; }
+.nav__phone:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
 .social__link:hover .social__icon--fb { color: #0866ff; }
 .social__link:hover .social__icon--ig { color: #e1306c; }
 .nav__actions { display: flex; align-items: center; gap: var(--s-3); }
 .social--phone { display: none; }
 @media (max-width: 1023px) {
   .nav .nav__bar { position: relative; }
-  .social--phone { display: flex; position: absolute; top: 50%; transform: translateY(-50%); inset-inline-end: 0; }
+  .social--phone { display: flex; position: absolute; top: 50%; transform: translateY(-50%); }
+  .social--start { inset-inline-start: 0; }
+  .social--end { inset-inline-end: 0; }
   .social--phone .social__link { width: 44px; height: 44px; }
 }
+/* a narrow desktop: the number leaves the bar (it stays in the booking section and the footer), so the
+   actions never reach the centred links */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__phone { display: none; } }
