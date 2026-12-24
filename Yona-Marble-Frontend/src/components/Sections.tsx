@@ -134,21 +134,22 @@ const steps = [
 ];
 
 export const Process = () => (
-  <section className="section" id="process" style={{ ["--h" as string]: 2 }} data-moment="pinned-chapters" aria-labelledby="process-h">
-    <div className="wrap mo-pc__grid">
-      <div className="mo-pc__text">
+  <section className="section" id="process" aria-labelledby="process-h">
+    <div className="wrap">
+      <div className="section-head">
         <h2 id="process-h">איך עובדים איתנו</h2>
-        <ol className="mo-pc__steps">
-          {steps.map((s) => (
-            <li className="mo-pc__step" key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <figure className="mo-pc__visual"><img src={s.img} alt={s.alt} loading="lazy" data-source="client" /></figure>
-            </li>
-          ))}
-        </ol>
+        <p>שלושה שלבים, מהבחירה באבן ועד מטבח מוכן לשימוש.</p>
       </div>
-      <div className="mo-pc__visuals frame"></div>
+      <ol className="steps">
+        {steps.map((s, i) => (
+          <li className="step" key={s.title}>
+            <div className="frame frame--photo step__photo"><img className="frame__img" src={s.img} alt={s.alt} loading="lazy" data-source="client" /></div>
+            <span className="step__num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 );

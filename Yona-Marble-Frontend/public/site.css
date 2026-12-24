@@ -6,16 +6,13 @@ html { overflow-x: clip; }
 ._access-menu { max-width: calc(100vw - 16px); }
 /* the accessibility button in the site's own green */
 :root { --_access-icon-bg: var(--accent, #2e5b44); --_access-icon-border-radius: 50%; }
+/* its reading guide (a bar that follows the pointer): the site's green, not the library's lime on black */
+:root { --_access-menu-read-guide-bg: rgb(46 91 68 / 0.12); --_access-menu-read-guide-border: 2px solid rgb(46 91 68 / 0.55); --_access-menu-read-guide-height: 34px; }
 
 /* arrows point the way the page reads */
 html[dir="rtl"] svg.m-arrow { transform: scaleX(-1); }
 [dir="rtl"] .link::after { content: "\2190"; }
 
-/* the process steps: the marker line on the reading side */
-[dir="rtl"] [data-moment="pinned-chapters"] .mo-pc__step { padding-left: 0; padding-right: var(--s-5); border-left: 0; border-right: 2px solid var(--line); }
-[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step { border-right-color: var(--line); }
-[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-right-color: var(--accent); }
-@media (min-width: 640px) { [dir="rtl"] [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { border-right: 0; padding-right: 0; } }
 
 /* the booking form: one column, so the panel stands as tall as the contact rows beside it */
 .form-panel.form { grid-template-columns: minmax(0, 1fr); }
@@ -135,10 +132,14 @@ body { line-height: 1.6; }
   .nav .nav__bar { justify-content: center; }
   .nav .nav__links, .nav .nav__actions, .nav .nav__toggle { display: none !important; }
   body { padding-bottom: calc(var(--tabbar) + 8px); }
+  /* the bar and the WhatsApp button are one group, centred on the screen at every width */
+  .dock {
+    position: fixed; z-index: 60; left: var(--dock-gap); right: var(--dock-gap); bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom));
+    display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none;
+  }
+  .dock > * { pointer-events: auto; }
   .tabbar {
-    position: fixed; z-index: 60; bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom));
-    right: var(--dock-gap); left: calc(var(--dock-gap) + var(--dock-h) + 8px); height: var(--dock-h);
-    max-width: 420px; margin-left: auto;
+    position: relative; flex: 1 1 auto; min-width: 0; max-width: 420px; height: var(--dock-h);
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 4px;
     border-radius: 999px;
     /* glass: blur and lift what is under it, a light rim on top, a soft shadow below */
@@ -166,7 +167,7 @@ body { line-height: 1.6; }
   .dtab.is-tapped .dtab__icon { animation: tab-bounce 420ms cubic-bezier(.34, 1.56, .64, 1); }
   .dtab:active { transform: scale(0.96); }
   .dtab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .wa-fab { left: var(--dock-gap); bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom)); width: var(--dock-h); height: var(--dock-h); }
+  .wa-fab { position: relative; left: auto; bottom: auto; flex: none; width: var(--dock-h); height: var(--dock-h); }
 }
 @media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--p-bg, #efe9e0); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { .tabbar { border-color: var(--ink); } .dtab { color: var(--ink); } }
@@ -178,10 +179,7 @@ body { line-height: 1.6; }
   main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; }
   main > :is(section, .section) > .wrap > .fill, .grid.fill > .frame--fill { flex: none; }
 }
-/* a tablet: the bar centred under the content, WhatsApp in its corner as on a desktop */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .tabbar { left: 50%; right: auto; width: 420px; margin: 0; transform: translateX(-50%); }
-}
+
 
 /* the reviews grow with the cards shown ("show more" adds a row), so their section is never a fixed screen */
 main > section#reviews { height: auto !important; min-height: 0 !important; }
@@ -211,3 +209,32 @@ h2.is-arriving, h1.is-arriving { animation: heading-arrive 650ms cubic-bezier(.2
   .tabbar__pill { transition: opacity 200ms ease; }
   .dtab.is-tapped .dtab__icon, h2.is-arriving, h1.is-arriving, .wa-fab, .wa-fab::after { animation: none; }
 }
+
+/* Phone: the hero picture keeps a landscape 4:3 instead of stretching to fill what is left of the screen */
+@media (max-width: 639px) {
+  main > .hero.hero--split { height: auto; min-height: 0; }
+  .hero--split .hero__media { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* Every section is as tall as what it holds, at every width (the hero keeps its first screen on a
+   desktop). The one-screen rhythm left a screen of air under a short section. */
+main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; height: auto !important; }
+@media (min-width: 1024px) {
+  main > :is(section, .section):not(.hero, .section--hero) { padding-block: 112px; }
+  main > :is(section, .section).statement { padding-block: 128px; }
+  footer.closing { padding-block: 72px 40px; }
+  #services .grid.fill { flex: none; }
+  #services .frame--fill { min-height: 460px; }
+}
+
+/* the process: three steps in a row, each with its picture and number */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter, 24px); }
+.step { display: grid; align-content: start; gap: var(--s-3); }
+.step__photo { --ratio: 75%; margin-bottom: var(--s-3); }
+.step__num {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 600; font-size: 15px;
+}
+.step h3 { margin: 0; }
+.step p { margin: 0; color: var(--muted); }
+@media (max-width: 1023px) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); } .step__photo { --ratio: 60%; } }

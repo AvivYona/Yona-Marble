@@ -1,19 +1,9 @@
-import { contact, MAIN_ACTION } from "../content";
-import { Arrow } from "./Arrow";
+import { contact } from "../content";
 import { Logo } from "./Nav";
 
 export const Closing = () => (
-  <footer className="footer closing" id="contact" aria-labelledby="close-h">
+  <footer className="footer closing" id="contact">
     <div className="wrap">
-      <div className="closing__cta close--type">
-        <div className="section-head">
-          <h2 id="close-h">{MAIN_ACTION}</h2>
-          <p>
-            או התקשרו אלינו: <a href={contact.tel} dir="ltr">{contact.phone}</a>
-          </p>
-        </div>
-        <a className="btn btn--primary btn--xl btn--wide" href="#booking">{MAIN_ACTION}<Arrow /></a>
-      </div>
       <div className="closing__links">
         <div className="grid">
           <div className="span-4 stack-4">

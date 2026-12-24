@@ -45,6 +45,8 @@ const accessibilityOptions = {
     decreaseLineHeight: "הקטנת ריווח בין שורות",
     hotkeyPrefix: "קיצור מקשים",
   },
+  // the reading guide (a bar that follows the pointer) in the site's green, not the library's lime on black
+  guide: { cBorder: "#2e5b44", cBackground: "rgba(46, 91, 68, 0.12)", height: "34px" },
   textToSpeechLang: "he-IL",
   speechToTextLang: "he-IL",
   textPixelMode: true,
@@ -71,11 +73,11 @@ export const App = () => {
         <Hero />
         <Services />
         <Kitchen />
-        <About />
         <Bath />
+        <Decor />
+        <About />
         <Process />
         <Reviews />
-        <Decor />
         <Booking />
       </main>
       <Closing />
